@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black-Box Debugging with AI — Self-Paced Course</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI LAB</div>
+        <h1>Black-Box Debugging</h1>
+        <p class="subtitle">Fix code you didn't write.</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Course Progress</span>
+          <span id="progress-text">0 / 5</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="level-nav">
+        <!-- Populated by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-field-kit" class="nav-item field-kit-btn">
+          <span>🧰</span>
+          <div>
+            <strong>AI Field Kit</strong>
+            <small>4 Prompts &amp; Checklist</small>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="workspace-view">
+      <header class="topbar">
+        <div>
+          <span id="level-badge" class="pill">Level 1</span>
+          <h2 id="level-title">The Silent Swallower</h2>
+        </div>
+        <div class="topbar-actions">
+          <span id="diff-indicator" class="diff-pill">Diff: 0 / 10 lines</span>
+          <button id="btn-reset" class="btn btn-ghost" title="Reset code to original">Reset Code</button>
+          <button id="btn-run-logs" class="btn btn-secondary">▶ Run &amp; View Logs</button>
+          <button id="btn-grade" class="btn btn-primary">✓ Run Auto-Grader</button>
+        </div>
+      </header>
+
+      <div class="split-pane">
+        <!-- Left Pane: Ticket, Hints, Bisect (if Level 3) -->
+        <section class="left-pane">
+          <div class="tabs">
+            <button class="tab active" data-tab="ticket">📋 Ticket</button>
+            <button class="tab" data-tab="hints">💡 Hints (3 Tiers)</button>
+            <button class="tab" data-tab="ai-helper">🤖 Prompt Builder</button>
+            <button class="tab hidden" id="tab-bisect-btn" data-tab="bisect">🔀 Git Bisect</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-ticket">
+            <div id="ticket-content" class="prose"></div>
+          </div>
+
+          <div class="tab-panel" id="panel-hints">
+            <p class="muted">Use hints one tier at a time. Try running logs before peeking at Tier 2.</p>
+            <div id="hints-content"></div>
+          </div>
+
+          <div class="tab-panel" id="panel-ai-helper">
+            <div class="prose">
+              <h3>Copy-Paste Prompt for Your AI</h3>
+              <p class="muted">Don't paste the whole file and say "fix this." Use this targeted prompt with your favorite LLM (ChatGPT, Claude, Gemini) to investigate:</p>
+              <div class="prompt-card">
+                <pre id="level-prompt-text"></pre>
+                <button id="btn-copy-level-prompt" class="btn btn-secondary btn-sm">Copy Prompt</button>
+              </div>
+              <p class="muted small">Tip: Run <strong>▶ Run &amp; View Logs</strong> after adding the AI's suggested <code>console.log()</code> lines, then paste the console output back to your AI.</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-bisect">
+            <div class="prose">
+              <h3>Interactive Git Bisect Simulator</h3>
+              <p class="muted">The bug was introduced somewhere between Commit #1 (Good) and Commit #6 (Bad). Test commits in the middle to narrow it down without reading 400 lines of code.</p>
+              <div id="bisect-list" class="bisect-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Pane: Code Editor + Console & Grader -->
+        <section class="right-pane">
+          <div class="editor-header">
+            <span id="filename-label" class="filename">src/webhookHandler.js</span>
+            <span class="editor-tip">Add <code>console.log()</code> to investigate, then make a minimal fix.</span>
+          </div>
+          <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
+
+          <div class="output-pane">
+            <div class="output-header">
+              <span>Terminal &amp; Auto-Grader Output</span>
+              <button id="btn-clear-console" class="btn-link">Clear</button>
+            </div>
+            <div id="console-output" class="console-output">
+              <div class="log-line muted">Click "▶ Run &amp; View Logs" to execute the reproduction case, or "✓ Run Auto-Grader" to verify your fix.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Field Kit View (Hidden by default) -->
+    <main class="main-content hidden" id="field-kit-view">
+      <header class="topbar">
+        <div>
+          <span class="pill">Reference</span>
+          <h2>AI Debugging Field Kit</h2>
+        </div>
+        <button id="btn-back-to-course" class="btn btn-secondary">← Back to Course</button>
+      </header>
+      <div class="field-kit-container">
+        <section class="fk-section">
+          <h3>The 4 Core AI Debugging Prompts</h3>
+          <p class="muted">Keep these beside your editor. They force the AI to act as an investigator rather than a blind code generator.</p>
+          <div id="fk-prompts" class="fk-grid"></div>
+        </section>
+
+        <section class="fk-section">
+          <h3>5-Point Pre-Merge Sanity Checklist</h3>
+          <p class="muted">Run through this before accepting any AI-generated bugfix at work.</p>
+          <div id="fk-checklist" class="checklist"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
