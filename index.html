@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Black-Box Debugging with AI — Self-Paced Course</title>
+  <meta name="color-scheme" content="dark light" />
+  <script>
+    try {
+      var storedTheme = localStorage.getItem("bb_debug_theme");
+      var theme = storedTheme || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -31,6 +39,13 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button id="btn-theme-toggle" class="nav-item" title="Toggle light / dark theme" aria-pressed="false">
+          <span class="theme-toggle-icon" id="theme-toggle-icon">☀️</span>
+          <div>
+            <strong id="theme-toggle-label">Light Theme</strong>
+            <small id="theme-toggle-sublabel">Switch appearance</small>
+          </div>
+        </button>
         <button id="btn-field-kit" class="nav-item field-kit-btn">
           <span>🧰</span>
           <div>

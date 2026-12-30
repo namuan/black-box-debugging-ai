@@ -724,6 +724,30 @@ function initFieldKit() {
   });
 }
 
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isLight = theme === "light";
+  document.getElementById("theme-toggle-icon").textContent = isLight ? "🌙" : "☀️";
+  document.getElementById("theme-toggle-label").textContent = isLight ? "Dark Theme" : "Light Theme";
+  document.getElementById("btn-theme-toggle").setAttribute("aria-pressed", String(isLight));
+}
+
+function currentTheme() {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+applyTheme(currentTheme());
+
+document.getElementById("btn-theme-toggle").onclick = () => {
+  const next = currentTheme() === "light" ? "dark" : "light";
+  localStorage.setItem("bb_debug_theme", next);
+  applyTheme(next);
+};
+
+window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+  if (!localStorage.getItem("bb_debug_theme")) applyTheme(e.matches ? "light" : "dark");
+});
+
 // Boot
 initFieldKit();
 loadLevel(0);
